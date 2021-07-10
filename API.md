@@ -29,7 +29,13 @@ There are two versions of the open method - one for PNG creation to a memory buf
 After adding all of the lines to create your PNG image, this will finalize the file by calculating the IDAT chunk CRC and write the IEND chunk. Finally it will close the file and return the total size written. The file access callback functions must be able to seek, overwrite and read data that was previously written for it to work correct.<br>
 <br>
 **int encodeBegin(int iWidth, int iHeight, uint8_t iPixelType, uint8_t iBpp, uint8_t *pPalette, uint8_t iCompLevel)**<br>
-This method tells the encoder the specifics of the image you want to create. The pixel type can be one of the constants defined by the PNG spec and enumerated in PNGenc.h (e.g. PNG_PIXEL_INDEXED). iCompLevel is the zlib effort value - how hard it should try to compress the data. This value can be between 1 (least) to 9 (most). The amount of time needed for 9 is much more than 3, but the additional compression it achieves does not scale by the same amount. Consider this when choosing the value. For indexed (palette) images, a palette of RGB triplets must be provided and needs to be the full length even if only a few colors are used. For example, if the bit depth is 8 and only 2 colors are defined in the palette, it still needs to be 768 (256 x 3) bytes long. If any of the parameters are invalid an error will be returned. When PNG_SUCCESS is returned, you can begin calling addLine() with the image data.<br>
+This method tells the encoder the specifics of the image you want to create. The pixel type can be one of the constants defined by the PNG spec and enumerated in PNGenc.h (e.g. PNG_PIXEL_INDEXED). iCompLevel is the zlib effort value - how hard it should try to compress the data. This value can be between 1 (least) to 9 (most). The amount of time needed for 9 is much more than 3, but the additional compression it achieves does not scale by the same amount. Consider this when choosing the value. For indexed (palette) images, a palette of RGB triplets must be provided and needs to be the full length even if only a few colors are used. For example, if the bit depth is 8 and only 2 colors are defined in the palette, it still needs to be 768 (256 x 3) bytes long. If any of the parameters are invalid an error will be returned. When PNG_SUCCESS is returned, you can begin calling addLine() with the image data. The following are valid pixel types:<br>
+<br>
+  PNG_PIXEL_GRAYSCALE - 8-bpp grayscale<br>
+  PNG_PIXEL_TRUECOLOR - 24-bpp (8x3) RGB triplets<br>
+  PNG_PIXEL_INDEXED - 1 to 8-bpp palette color<br>
+  PNG_PIXEL_GRAY_ALPHA - 16-bpp (8-bit gray + 8-bit alpha)<br>
+  PNG_PIXEL_TRUECOLOR_ALPHA - 32-bpp (RGB8888)<br>
 <br>
 **int setAlphaPalette(uint8_t *pAlphaValues)**<br>
 For indexed images, PNG allows setting a per-color alpha value (0-255). Like the color palette, you must provide valid memory for the full list of color entries even if you only set a few values.<br>
