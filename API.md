@@ -10,6 +10,7 @@ class PNG {
     int open(char *szFilename, PNG_OPEN_CALLBACK *pfnOpen, PNG_CLOSE_CALLBACK *pfnClose, PNG_READ_CALLBACK *pfnRead, PNG_WRITE_CALLBACK *pfnWrite, PNG_SEEK_CALLBACK *pfnSeek);
     int encodeBegin(int iWidth, int iHeight, uint8_t iPixelType, uint8_t iBpp, uint8_t *pPalette, uint8_t iCompLevel);
     int addLine(uint8_t *pPixels);
+    int addRGB565Line(uint16_t *pPixels, void *pTempLine);
     int setTransparentColor(uint32_t u32Color);
     int setAlphaPalette(uint8_t *pAlphaValues);
     int close();
@@ -36,6 +37,9 @@ This method tells the encoder the specifics of the image you want to create. The
   PNG_PIXEL_INDEXED - 1 to 8-bpp palette color<br>
   PNG_PIXEL_GRAY_ALPHA - 16-bpp (8-bit gray + 8-bit alpha)<br>
   PNG_PIXEL_TRUECOLOR_ALPHA - 32-bpp (RGB8888)<br>
+<br>
+**int addRGB565Line(uint16_t *pPixels, void *pTempLine)**<br>
+The PNG file format doesn't directly support RGB565 pixels. This is a convenient function which allows you to feed the compressor RGB565 pixels and they will get automatically converted into either PNG_PIXEL_GRAYSCALE or PNG_PIXEL_TRUECOLOR depending on the pixel type you pass in to encodeBegin(). The pTempLine is a pointer to a buffer you provide which has enough room to hold a single line of convert pixels.<br>
 <br>
 **int setAlphaPalette(uint8_t *pAlphaValues)**<br>
 For indexed images, PNG allows setting a per-color alpha value (0-255). Like the color palette, you must provide valid memory for the full list of color entries even if you only set a few values.<br>
