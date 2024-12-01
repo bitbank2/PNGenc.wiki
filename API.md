@@ -34,7 +34,7 @@ This method tells the encoder the specifics of the image you want to create. The
 <br>
   PNG_PIXEL_GRAYSCALE - 8-bpp grayscale<br>
   PNG_PIXEL_TRUECOLOR - 24-bpp (8x3) RGB triplets<br>
-  PNG_PIXEL_INDEXED - 1 to 8-bpp palette color<br>
+  PNG_PIXEL_INDEXED - 1 to 8-bpp palette color (BGR color triplets -> 0=B, 1=G, 2=R)<br>
   PNG_PIXEL_GRAY_ALPHA - 16-bpp (8-bit gray + 8-bit alpha)<br>
   PNG_PIXEL_TRUECOLOR_ALPHA - 32-bpp (RGB8888)<br>
 <br>
